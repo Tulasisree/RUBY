@@ -1,0 +1,77 @@
+create project using
+*rails new test_project* within rails_8_projects
+
+-Within app folder you will have controllers, models, views folder
+-root route is localhost:3000
+
+*Change root route*
+file -> config/routes.rb
+Adding controller you want from controllers folder
+ _controller is not required since ruby will autmatically take that
+ here (#home) is method in application controller
+    root 'pages#home'
+
+== CONVENTIONAL EXPECTATIONS ==
+* Define a route that points to a controller#application
+* Have a approriately named controller , eg: if dealing with layouts or static pages of the appn,
+  a name could be pages_controller
+* have an appropriately named action, eg: if dealing with homepage, the action/method could be
+  name home
+* If done this way, under views, rails will expect a pages folder(named for pages controller) and
+  a home.html.erb template (named for the home action)
+
+== CREATING CONTROLLER ==
+command -> "rails generate controller pages"
+
+https://guides.rubyonrails.org/getting_started.html
+== STRUCTURE OF RAILS APPLICATION ==
+*app folder*
+    -> assests 
+        contains images we use in appn and stylesheets(css files)
+    -> channels (excluded in rails 8)
+        to use i rails 8 -> "rails generate channel name"
+        deals with real time communcations in rails appns
+    -> controllers  
+        contanins all our controllers
+        default -> application controller inherits from ActionCtroller::Base
+        All other controllers that we create will have appn controller as base
+    -> helpers
+        contains helpers which we will use in views only
+    -> javascript
+        packs folder contains application.js file
+        Main js file
+    -> models
+        we models we create will inherit from application model
+    -> views
+        layouts -> application.html.erb (this is where all views get served through)
+        they are served here "<%= yield %>"
+        and those views will have acces to all javascript and stulesshets there.
+
+*bin folder*
+
+
+*config folder*
+configuration for appn takes place here on different environments.
+Most imp file is (routes.rb) file
+
+*db folder*
+dev and test dbs are here
+SQLite comes by defaukt in rails appn
+We create these tables with migration files.
+Schema file will also go into this folder. 
+    Easy to read file which has overall structure of our db. Tables , cols
+
+*files below all folders*
+Gemfile:
+    all gems we use in this appn are listed here.
+    We can update this file with new gems or removing existing one if not needed.
+    After changes to file you need to run "bundle install" 
+    Rails then created (Gemfile.lock) file
+
+package.json:
+    list the versions and dependencies that we add to our appn
+
+README.md:
+
+.files:
+hidden files which don't show by default

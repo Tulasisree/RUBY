@@ -1,0 +1,29 @@
+== HASHES ==(disctionary)
+
+h = {'a'=>1, 'b'=>2, 'c'=>3}
+h['a']
+
+* where keys are symbols, like a identity which will not change *
+h2 = {a:1 , b:2, c:3 } #coverts to symbols
+    or 
+    {:a=>1 , :b=>2, :c=>3}
+symbol is :name
+h2[:a]
+
+h.keys #array of keys
+h.values #array of values
+
+* loop through hash *
+h.each do |key, value|
+    body
+end
+
+h.each {|key,value| puts "#{key} , #{value}"}
+h.each {|k,v| h.delete(k) if v.is_a?(String)}
+
+h.select {|k,v| k.is_a?(String)}
+
+*adding key*
+h['d'] = 4
+*change value*
+h['c'] = 5

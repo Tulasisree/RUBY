@@ -1,0 +1,12 @@
+== version control ==
+git add -A
+
+file that need not be tracked shd be in .gitignore
+
+create repo on Github
+it gives next steps to push your code
+ "git remote add origin sshreolink"
+ "git push -u origin master"
+
+create ssh key and it to github->setting->ssh section
+https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent

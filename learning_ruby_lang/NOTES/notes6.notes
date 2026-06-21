@@ -1,0 +1,46 @@
+== BRANCHING ==
+if condn
+    body
+elseif condn
+    body
+else
+    body
+end
+
+== ARRAYS ==
+a = [1,2,3,4]
+    or
+a = (1..4).to_a #returns range so to_a
+
+a[0]
+x = a.length
+x = a.last #returns last element
+a.first, a.empty?
+x = a.shuffle
+x = a.reverse 
+* mutates the caller,a is changed, this doesnt work for all *
+a.reverse! 
+* Adding item to end of an array *
+a<<5
+a.append(6)
+a.push(7)
+x = a.pop() -> removes
+* Add at start *
+a.unshift(0)
+* To remove duplicates *
+a.uniq!
+* to check if item is in array *
+a.include?(0)
+* join items in array *
+s = a.join()
+s = a.join("-")
+* make a string to array*
+a = s.split()
+a = s.split("-")
+* directly from sentence *
+x = %w("I am Tulasi")
+x -> ["I", "am", "Tulasi"]
+
+-=Taking last exp=-(works only on irb terminal)
+a.reverse
+z = _ #assings a.reverse to z

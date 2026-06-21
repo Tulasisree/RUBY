@@ -1,0 +1,33 @@
+== STRINGS ==
+first_name = “Tulasi” 
+	or 
+	'Tulasi' -> can't do string interpolation with ' '
+last_name = “Sree”
+
+Concatination :
+	puts first_name + “ “ + last_name
+
+Interpolation:
+	[√] puts “My first name is #{first_name} and my last name is #{last_name}"
+    [x] puts 'My first name is #{first_name} and my last name is #{last_name}'
+
+== Get the type ==
+    first_name.class -> return String
+
+== Check all the methods that string have ==
+    first_name.methods => returns all the methods that string have
+    *Example*
+        s = 10
+        s.to_s => converts 10 to string
+            returns "10"
+    *Method chaining*
+        s.to_s.class
+    .length , .reverse, .capitalize, .empty? , .nil?
+    .sub(x,y) -> replacing x subsring in string to y
+
+== variable assignment ==
+x = "hello"
+y = x #y points to string "hello" and not x
+
+== Taking input ==
+x = gets.chomp 

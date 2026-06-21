@@ -1,0 +1,34 @@
+== BASICS ==
+
+Comment: #
+No ';' required at end
+
+Print:
+1. puts “Hello”
+    * Returns nil
+    * New line at end
+2. p “Hello”
+    * Return the argument passed 
+    * New line at end
+3. print “Hello”
+    * Return nil
+    * No new line at end
+
+
+Variable:
+	greeting = “Hello World”
+
+Method:
+	[ruby]
+		def say_hello
+			puts “Hello”
+		end
+
+		def say_hello (to_say)
+			puts to_say
+		end
+	[end]
+
+Calling:
+	say_hello
+	say_hello “hello” -> with args

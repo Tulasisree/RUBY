@@ -1,0 +1,73 @@
+== adding bootstrap ==
+Rails 8 doesn't have package.json , below will word for previous versions
+"yarn add bootstrap @popperjs/core"
+
+If creating new project 
+    rails new myapp --css=bootstrap --javascript=esbuild
+    # or use -j for short
+    # rails new myapp --css=bootstrap -j esbuild
+
+Adding to existing project:
+    bin/rails importmap:install
+    bin/importmap pin bootstrap
+    Add import "bootstrap" in application.js file
+
+    CSS: 
+    1. (below didn't work for me)
+        bundle add cssbundling-rails
+        bin/rails css:install:bootstrap
+    2. Added CSS link from bootstrap cdn in application.html.erb
+
+    JS:
+    1. curl -o vendor/javascript/bootstrap.bundle.min.js \
+    https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js
+    2. in config/importmap
+        remove popper.js pin and add 
+        pin "bootstrap", to: "bootstrap.bundle.min.js" # includes Popper
+
+== Overwriting botstrap style ==
+* rename in assests/stylesheets/application.bootstrap.scss to application.scss
+* add your changeds to css file
+* check if application.html.erb has 
+ [√] <%= stylesheet_link_tag :application, "data-turbo-track": "reload" %>
+ [x] <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+* if you want scss
+    bundle add sass-rails
+
+==bootstrap calls names in link_to==
+<a class="nav-link active" aria-current="page" href="/articles">ARTICLES</a>
+<%= link_to 'ARTICLES', articles_path , class: "nav-link active", area: {current: "page"}%>
+
+== timestamps ==
+helper method -> time_ago_in_words()
+<small>Created <%= time_ago_in_words(article.created_at) %> ago,
+              edited <%= time_ago_in_words(article.updated_at) %> ago</small>
+
+== form ==
+<div class="form-group row mt-4">
+      <%= f.label :description, class:"col-2 col-form-label" %>
+      <div class="col-10">
+      #to expand 10 rows
+      <%= f.text_area :description,rows:10, class:"form-control" %>
+      </div>
+</div>
+
+== button class with form submit ===
+<%= f.submit class: "btn btn-outline-light btn-lg"%>
+
+==diabling field_with_errors option==
+rails automaticlly adds this call for error
+to disable it add follwing code in config/environment.rb
+ActionView::Base.field_error_proc = Proc.new do |html_tag, instance|
+    html_tag.html_safe
+end
+alerts bootstrap
+
+For rails 7/8:
+check config/initialzers for field_error.rb if not then create one and add following code
+Rails.application.config.action_view.field_error_proc = Proc.new do |html_tag, instance|
+  html_tag.html_safe
+end
+
+==preserve format of how ots saved ==
+ simple_format(@article.description) 

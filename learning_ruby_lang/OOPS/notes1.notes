@@ -1,0 +1,64 @@
+== OOPS ==
+class ClassName
+    *attributes*
+        @x
+        @y
+    *methods*
+        *by default they have to_s method*
+        def to_s
+        end
+    *this creates setter and getters automatically*
+    attr_accessor :x,:y 
+    *if only getter*
+    attr_reader :x
+    *initiliaze method*
+    def initialize(x,y)
+        @x = x
+        @y = y
+    end
+end
+
+== Creating object ==
+objectName = ClassName.new
+
+== Storing passwords ==
+(read about bcrypt in ruby docx)
+passwords are never stored in their string forms
+Hashed digests are stored in the db's
+A popular algo is MD5 - bcrypt()
+creates a hashed digest of the string
+
+==adding gem==
+gem install bcrypt
+
+==including gem==
+require 'bcrypt'
+
+==password==
+my_password = BCrypt::Password.create("my password")
+my_password_1 = BCrypt::Password.create("my password")
+puts my_password
+puts my_password_1
+
+#pasted the hash create in step3 , will be different in each run
+my_password = BCrypt::Password.new("$2a$12$9SHXKNCt35W15XIDxxGxhu4ieZ9/GQaK9OoqgYj/cirREieF5ZVVS")
+puts my_password
+puts my_password == "my password" #true
+puts my_password_1 == "my password" #true
+puts my_password == my_password_1 #false we have compare hased version of actual string only
+
+==creating modules==
+module mname
+end
+
+==to import module==
+require_relative 'filename' #no extension required
+        or
+$LOAD_PATH << "."
+require 'crud'
+
+== MIXIN ==
+*including module inside class
+Add below inside the class
+    include module_name 
+and remove self. or module_name. in methods inside that module

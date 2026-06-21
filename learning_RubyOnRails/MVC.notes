@@ -1,0 +1,18 @@
+==MODEL VIEW CONTROLLER==
+* Rails follows MVC
+* MVC is separation of presentation layer(what the use of appn sees in browser/mobile device) and the
+business-logic or back-end(invisible layer)
+
+*MODELE*
+Resources used in appn like User, Post, Article, Stock
+mostly they require persistence or db tables
+
+*VIEW*
+frontend of appn , what user sees'
+home, new , friends , my_portfolio
+most rails appn contain HTML, CSS, Javascript
+extension will be (.html.erb) since it will have embedded ruby code in it
+
+*CONTROLLER*
+backend
+user_controller, posts_controller , articles_controller , stocks_controller

@@ -1,0 +1,19 @@
+== NUMBERS ==
++, - , /, *, %
+
+[√] puts "5"*2 -> this is basically concatination
+[x] puts 5 * "2" 
+
+*times methods*
+20.times { print "-"}
+
+"10".to_i
+=> 10
+"hello".to_i #returns 0
+=> 0
+
+.even?
+.odd?
+
+*comparison op*
+= , < , > , && , ||, !=

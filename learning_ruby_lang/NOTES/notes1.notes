@@ -1,0 +1,28 @@
+== INSTALLATION ==
+
+* RUBY is dependent on Nodejs.(install nodes)
+* Yarn -> package manager rail uses
+* Rvm -> ruby version manager
+* Install ruby
+* Gem install bundler
+* Gem install web packer
+* Install Ruby on Rails (gem install rails)
+
+
+CREATING NEW APPLICATION:
+* Command :
+    rails new [name_of_appn] OR rails version new [name]
+
+To run server:
+*  rails s
+* Then go to localhost:3000
+
+Interactive ruby terminal:
+$ irb
+
+RUBY STYLE GUIDE:
+this_is_snake_case -> method name and variables
+identation should be 2 spaces , not four
+CamelCase -> classnames
+
+search github tryruby 

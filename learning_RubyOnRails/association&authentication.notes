@@ -1,0 +1,146 @@
+quides.rubyonrails.org/association_basics.html
+
+== has_many association 1 to many ==
+* create user table
+* create new migration file to add user_id column
+"rails generate migration add_user_id_to_articles"
+* add add_column :articles,:user_id,:number
+* "rails db:migrate"
+* in user.rb 
+    has_many :articles
+* in articles.rb
+    belongs_to :user
+* ways of creating articles *
+* Articles.create(......., user : user1) or (..., user_id: user1.id) //both will work , in 1st case rails will do the job
+* user1.articles.build(.....) //no need to specify the user_id its automatically filled in
+    article = _ , article.save
+* user2.articles << article //article is an object, << known as shovel operator
+
+* uniqueness validation*
+    uniqueness : true,
+    * with case insesitive
+    uniqueness : {case_sensitive: false},
+
+* REGEX for email *
+rubular.com
+VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
+format: {with: VALID_EMAIL_REGEX}
+* VALID_EMAIL_REGEX is a constant
+* contsnats in ruby needs to be names in caps
+
+* save email in lowercase format in db*
+before_save {self.email = email.downcase}
+
+== ADD SECURE PASSWORD ==
+authentication gem : devise
+gem : bcrypt -> for security and hashing features (secure_password), password will be save as hash
+step1 :
+add gem "bcrypt", "~> 3.1.7" to gemfile or uncomment if already there and run "bundle install"
+step 2:
+add_secure_password in user.rb
+step 3:
+"rails generate migration add_password_digest_to_users"
+add_column :User,:password_digest,:string
+
+* user.authenticate("Password")
+
+== Adding user page ==
+*create new user controller, add path in routes
+* the layout/error.html.erb until now had @article but now it need to be more generic so replace
+    with "obj" and send the onject while rendering errors page
+* <%= render 'shared/errors', obj:@article %>
+* To get class name <%= obj.class.name.downcase %>
+
+==get button name depending on signup or edit user ==
+in form.tml
+* <%= f.submit(@user.new_record? ? "Sign up" : "Update account",class: "btn btn-outline-success btn-lg")%>
+
+==Show user and profile image ==
+/users/id , show controller , check rails routes --expanded
+gravatr.com login -> avatar for your email -> check how to use gravater with ruby 
+Any method you want to use in views can be defined in app/helpers folder
+
+In show user html render article partial that is created.
+Also in show function initialize articles to user.articles
+
+== Users index == 
+
+== Pagination ==
+limits number of items that can be showed in a page
+Gemfile : gem 'will_paginate', '~> 4.0' , the "bundle install"
+or gem install will_paginate -v 3.1.6
+https://github.com/mislav/will_paginate
+@articles = Article.paginate(page: params[:page], per_page: 5)
+For styling:
+https://mislav.github.io/will_paginate/pagination.css
+https://mislav.github.io/will_paginate/
+copy the one you like to asses/stylesheets
+
+== login page == 
+this will not be a resourceful route.
+Sessions for logging in and out won't hit the database so we wont have the regular restful routes
+get 'login', to:'sessions#new'
+post 'login', to:'sessions#create'
+delete 'logout', to:'sessions#destroy'
+login page:
+    <%= form_with(scope: :session ,url: login_path,local:true, data: { turbo: false }) do |f| %>
+    flash.now[:alert] = "Unknown email or password"
+      render 'new'
+    * in other places flash.now is not used since redirect_to is done afte flash.
+    * for login we do render will is not a new http request , so .now is used.
+    * for rails 8 data: { turbo: false } add this new.html form for flash to showup
+setting up session after successful login:
+    https://guides.rubyonrails.org/action_controller_overview.html#session
+    * session enable the application to maintain a user specific state
+    * we can store user info in session object who we would like to track as logged in.
+    * each session uses a cookie to store uniqueID for each session.
+    * currently an using cookie which will store in browser
+    * to log out set the session user id to nil
+
+== AUTHENTICATION HELPER METHODS ==
+current_user()
+Memoization means that if we have already referenced current user and have a current user obj
+then return it instead of quering db
+app/helpers
+"!!" will turn variable to boolean "!!current_user"
+helpers can only be used in views
+
+== Controller as views ==
+methods in application controller will be available to all other controllers
+take current_user method and paste in applicationcontroller
+* since we want this method even in views make it a helpers
+* helper_method :methodname -> helper_method :current_user
+
+== navigation bar==
+Profile [<%= current_user.username %>] -> prfile here is text
+
+== RESTRICT ACTIONS IN URL ==
+Restrict actions at controller level
+add require user method (controllers/applicationcontroller)
+add  before_action :require_user, except: [:show,:index] in articles controller
+
+  def require_same_user
+    if current_user != @article.user
+      flash[:alert] = "You can only edit or delete your article"
+      redirect_to @article
+    end
+  end
+
+== User delete ==
+when user is deleted , all articles crated by user needs to be deleted (data integrity)
+add destroy function in user controller
+"dependent: :destroy" add this in user.rb to destroy dependenbt artciels of that user
+
+== ADMIN USER FUNCTIONALITY ==
+Permissions FUNCTIONALITY
+    admin users, moderators, regular users etc.
+    CRM apps - permissions table
+    Permissions fied(string) - values such as admin, moderator
+    Admin column(boolean) - simplest solution
+        add_column :users,:admin,:boolean, default: false
+        * You can toggle values for boolean*
+            "user.toggle!(:admin)" -> if false it change to true and vice-versa
+
+Admin users can update, delete articles and users. Add the functionality.
+check current_user.admin? and enable the options in views and controllers.
+We added code to log out w=during destory but since we are admin you need to change that

@@ -1,0 +1,206 @@
+== TABLE ==
+-> generate migration file (under db folder-> migrate)
+    shd be named using snake case and something we understand.
+    "rails generate migration create_articles"
+    The file name wil have numbers at start that is timestamp that rails uses to track migration files.
+    this is the reason we use generator to create migration files.
+    From the create_articles name rails gets to know that we want articles table.
+    Add required attributes(columns) within the function
+-> Run migration file
+    "rails db:migrate" -> runs only those which haven't run already
+    check details of table in schema file under db/schema.rb
+-> updating migration file
+    if you want to add new col/remove something or any otehr change, then directly modifying the
+    file and runing "rails db:migrate" won't work, you need to rollback the previous one and the 
+    DB migrate again.
+    "rails db:rollback" -> schema file will have no article table
+    **Don't use the above method for changes(take team work into account)**
+    ->instead create new file everytime you have a new change.
+    and the run migration command and db migirate again
+    To add colum:
+    "add_column :table_name,:col_name,:type"
+
+== MODELS AND RAILS CONSOLE ==
+model to communicate with table
+app -> models -> create article.rb
+* Tool used for communication is rails console
+* in terminal "rails c/console" this opens up the console
+In console:
+* to test connectn to Artcles table "Article.all" -> display all articles from article table
+    *CREATE*
+    1) Article.create(title:"first article",description:"description of 1st article")-> adds row in table
+    2) another way to create article is by using variable
+        -> article = Article.new (create new object article of type Article)
+        -> rails gives setters and getters to fill in the cols that we want.
+        -> eg : article.title = "second article" , object will not have id, timestamps filled in unless we save to db
+        -> to hit database "article.save"
+    3) another way 
+        -> article = Article.new(title:"third article",description:"description of 1st article")
+    *READ*
+     Article.find(id_of_the_article) eg:Article.find(2)
+     Article.first , Article.last
+     to grab all rows -> artciles = Artcle.all
+     article.title -> to get the title
+    *UPDATE*
+     article = Article.find(2) [will have setters and getters]
+     article.description = "edited - ..." / article.update()
+     artilce.save
+    *DELETE*
+     article = Article.last
+     article.destroy
+
+== VALIDATIONS ==
+add code to validate that rows/articles without title are not saved to database.
+(check code in article.rb)
+->for update to take place: in console "reload!" or exit and restart console
+-> now you can't add article with no tiltle, it will fail ,check error using
+     "article.errors.full_messages"
+->checkout active record validations on rubyonrails.org
+
+resources: articles -> this will add many routes you can check using "rails routes --expanded"
+you can see /articles/:id has action of show , that is why we are calling it show
+== SHOW ARTICLE ==
+(ROUTE,ACTION,VIEW) 
+user clicks show -> route -> controller <-> model <-> db
+                               |->views->browser
+Create articles_controller and add show action.
+Create show.html.erb under views->articles
+localhost:3000/articles/1
+-> how do rails appn get Id from url??
+    passed to appn using params hash (this is a hash data structure called params)
+-> to make a varaible in action fn available in views you need to make it a instance variable
+    @article
+-> Ruby tags in html
+    evaluating : <% @article.title %>
+    displaying : <%= @article.title %>
+*DEBUGGING*
+GEM: byebug -> our rails appn already comes with this
+to use it add "byebug" where you want , right now i added in controller check it 
+For rails 8 GEM: debug
+to use add "debugger"
+reload -> check the terminal -> enter "params" it will show you the conecnts of params hash 
+to continue enter "continue"
+
+== ARTICLE INDEX ==
+route -> index action -> view
+
+== NEW ARTICLE ==
+(check inspect form)
+authenticity_token :rails generates this uatomatically to check if request is not cmng from malicious user
+->check for form helpers in rubyonrails.org . In this we are using form_with helper
+->After clkicking submit it will call create action 
+->Perfom insertion there and render /artciles page (check rails. routes --expanded)
+1) resources :articles
+    Defined in config/routes.rb
+    Auto-generates RESTful routes for Articles
+    One line creates multiple routes + helpers
+2) RESTful routes created
+    check the prefix in "rails routes" add _path to it.
+    | HTTP Verb | URL                  | Controller#Action  | Helper                  |
+    | --------- | -------------------- | ------------------ | ----------------------- |
+    | GET       | `/articles`          | `articles#index`   | `articles_path`         |
+    | POST      | `/articles`          | `articles#create`  | `articles_path`         |
+    | GET       | `/articles/new`      | `articles#new`     | `new_article_path`      |
+    | GET       | `/articles/:id`      | `articles#show`    | `article_path(id)`      |
+    | GET       | `/articles/:id/edit` | `articles#edit`    | `edit_article_path(id)` |
+    | PATCH/PUT | `/articles/:id`      | `articles#update`  | `article_path(id)`      |
+    | DELETE    | `/articles/:id`      | `articles#destroy` | `article_path(id)`      |
+3) articles_path
+    *Helper method generated by Rails
+    *Returns /articles
+    *Used for collection-level actions
+    *Same path used for:
+        GET → index
+        POST → create
+4) How form submission works
+    <%= form_with scope: :article, url: articles_path, local: true %>
+    * url: articles_path → /articles
+    * Default method → POST
+    * Request goes to → ArticlesController#create
+5) Params structure with scope
+    scope: :article
+    * All form fields will be under params[:article]
+    * <%= f.text_field :title %> -> <input name="article[title]" />
+    * in controller params[:article][:title]
+6) Plural vs singular helpers
+        | Helper                        | Meaning       |
+        | ----------------------------- | ------------- |
+        | `articles_path`               | Collection    |
+        | `article_path(@article)`      | Single record |
+        | `new_article_path`            | New form      |
+        | `edit_article_path(@article)` | Edit form     |
+
+*WHITELISTING*
+what comes through params app must be whitelisted to be used in our application
+@article = Artcle.new(params.require(:article).permit(:title,:description))
+
+== MESSAGING VALIDATION AND FLASH MESSAGES ==
+error messages
+if error occure render new page and display the errors [article.errors.full_messages]
+| Feature              | render | redirect_to   |
+| -------------------- | ------ | ------------- |
+| New request?         | ❌ No   | ✅ Yes         |
+| URL changes?         | ❌ No   | ✅ Yes         |
+| Keeps instance vars? | ✅ Yes  | ❌ No          |
+| HTTP status          | 200    | 302 (default) |
+| Runs another action? | ❌ No   | ✅ Yes         |
+| Form errors shown    | ✅ Yes  | ❌ No          |
+
+flash[:notice] = "Article was created succesfully"
+enable flash display in application.html.ern so that it applies to all views
+
+== EDIT AND UPDATE ==
+Rails automatically uses POST of new and PATCH for edit
+*Rails automatically fills text fields with model attribute values
+*This is why your edit form shows the article title
+*Normal and expected behavior for form_with model
+-> <%= f.text_field :title %>
+-> <input type="text" name="article[title]" id="article_title" value="Hello Rails">
+
+== DELETE ==
+REST - Representational state transfer - maping HTTP verbs(get,post,put/patch,delet) to crud actions
+resources: provied REST-ful routes to Rails resources
+-> <%= link_to 'Delete', article_path(article), method: :delete %>
+rails 6+ <td><%= link_to 'Delete', article_path(article), data: {turbo_method: :delete} %></td>
+->  * article_path(article) → /articles/:id (the URL for that specific article)
+    * method: :delete → Rails knows you want HTTP DELETE, not GET
+    * 'Delete' → link text
+
+== DRY Dont repeat yourself ==
+  before_action :set_article, only: [:show,:edit,:update,:destroy]
+
+  private #anything below this will be private
+  def set_article
+    @article = Article.find(params[:id])
+  end
+
+  @article = Article.new(article_params)
+    def article_params
+    params.require(:article).permit(:title,:description)
+  end
+
+  *PARTIAL*
+    -> simailar code in views to a new partial file 
+    -> name starts with _ , eg: _messages.hmtl.erb
+    -> while referring/calling it we don't need _ , eg: messages
+
+==diabling field_with_errors option==
+rails automaticlly adds this call for error
+to disable it add follwing code in config/environment.rb
+ActionView::Base.field_error_proc = Proc.new do |html_tag, instance|
+    html_tag.html_safe
+end
+
+For rails 7/8:
+check config/initialzers for field_error.rb if not then create one and add following code
+Rails.application.config.action_view.field_error_proc = Proc.new do |html_tag, instance|
+  html_tag.html_safe
+end
+
+== shared folder for error== 
+create view/shared/_error.html.erb
+
+==preserve format of how ots saved ==
+ simple_format(@article.description) 
+
+[!] from should have = after <% ==

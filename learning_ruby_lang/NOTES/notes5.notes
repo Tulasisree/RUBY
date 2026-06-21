@@ -1,0 +1,13 @@
+== METHODS ==
+def name(args)
+    body
+end
+
+return is automatocally implied to last expression in the method
+you can also explicitly use return
+def nultiply(a,b)
+    a*b
+end
+
+*execution flow*
+definition of method first

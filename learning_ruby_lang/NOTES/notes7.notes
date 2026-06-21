@@ -1,0 +1,34 @@
+== ITERATORS ==
+
+*FOR LOOP*
+for i in z
+    print z
+end
+
+z.each do |x|
+    print x
+end
+
+z.each { |x| print x }
+
+* select that elements *
+z.select { |x| x.odd? }
+
+while conditional [do]
+ # code to be executed
+end
+
+loop do
+ # code to be executed
+break if Boolean_Expression
+end
+
+until conditional [do]
+ # code to be executed=
+end
+
+Loop Type	Control Type	    Condition Evaluated	Use Case
+while	    Entry-controlled	Before loop starts	When the number of iterations is unknown.
+for	        Entry-controlled	Before loop starts	When the number of iterations is known (iterating over a range or collection).
+do..while	Exit-controlled	    After loop execution	When you need the loop to execute at least once.
+until	    Entry-controlled	Before loop starts	When you want to loop until a condition is true

@@ -1,0 +1,9 @@
+== ADDING NEW PAGE OR ROUTE ==
+
+1. Add route to config/routes.rb and where to send it to
+    "type_of_request 'page_name', to: 'controller#action'"
+    get 'about', to: 'pages#action'
+
+*vs code doesnt automaticaaly allows emmet to be used fro .erb exentsion like.html*
+-> settings->emmet:Include Languages
+    ->add "emmet.includeLanguages": {"*.erb":"hmtl", "ruby":"html"} in settings.json 
